@@ -7,7 +7,7 @@
 | [Encrypting with a knapsack](encrypt.md) | §3 The scheme |
 | [Why decryption works](decrypt.md) | §3 Decryption failure; Appendix A.5 |
 | [The attacks](attacks.md) | §5: Proposition 1, Table 1, Remark 3, §5.4 attempts, decision versus search; §8 why FrodoKEM is cheaper |
-| [What is proved](proofs.md) | §4: Theorem 1, Remark 1, Theorem 2; §7 what the LWE reduction covers; Appendix A |
+| [What is proved](proofs.md) | §4: Theorem 1, Lemma 1, Theorem 2; §7 what the LWE reduction covers; Appendix A |
 | [What it costs](costs.md) | §6 Table 3 and static keys; §10 Tables 7 and 8; §11 other hedges |
 | [Break it](challenges.md) | §10 Challenges |
 

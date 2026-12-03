@@ -66,40 +66,38 @@ export function shortHex(x, keep = 10) {
   return h.length <= 2 * keep + 3 ? h : h.slice(0, keep) + "…" + h.slice(-keep);
 }
 
-// ---------- toy scheme (same algorithm as the spec, toy sizes, NO security)
-// eta-bit odd secret p; k+2 samples x_i = p q_i + r_i of gamma bits; x0 = the largest, coprime to primes <= 2^(L+1);
-// x1 = the first other sample, with odd quotient. Encrypt m in Z_t: c = (sum e_i x_i + m floor(x1/t)) mod x0, e_i in [-B, B-1].
-// Decrypt: w = round(t ((c - mu) mod p) / p) mod t, m = w b^-1 mod t with b = round(x1/p) mod t; mu removes the bias of e (mean -1/2).
+// ---------- toy scheme (same algorithm as the specification v0.3, toy sizes, NO security)
+// eta-bit odd secret p; k+1 samples x_i = p q_i + r_i of gamma bits; x0 = the largest, which must have no prime factor <= 2^(L+1).
+// Encrypt m in Z_t: c = (sum e_i x_i + m A) mod x0 with the public constant A = 2^(eta-1-mu) and e_i in [-B, B-1].
+// Decrypt: c' = (c - mu) mod p, w = round(c'/A), m = w if w < t else 0; mu removes the bias of e (mean -1/2).
 export const TOY = { eta: 48, rho: 16, gamma: 480, k: 24, L: 2, mu: 3 };
 export function toyKeygen(P = TOY) {
-  const t = 1n << BigInt(P.mu), small = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n].filter((q) => q <= 1n << BigInt(P.L + 1));
+  const t = 1n << BigInt(P.mu), A = 1n << BigInt(P.eta - 1 - P.mu);
+  const small = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n].filter((q) => q <= 1n << BigInt(P.L + 1));
   for (let attempt = 1; ; attempt++) {
     const p = randBits(P.eta) | (1n << BigInt(P.eta - 1)) | 1n;
     const xs = [], rs = [];
-    for (let i = 0; i < P.k + 2; i++) {
+    for (let i = 0; i < P.k + 1; i++) {
       const q = randBits(P.gamma - P.eta), r = randBits(P.rho + 1) - (1n << BigInt(P.rho));
       xs.push(p * q + r); rs.push(r);
     }
     let i0 = 0; xs.forEach((x, i) => { if (x > xs[i0]) i0 = i; });
-    const i1 = i0 === 0 ? 1 : 0;
     if (small.some((q) => xs[i0] % q === 0n)) continue;
-    const q1 = divRound(xs[i1], p);
-    if (q1 % 2n === 0n) continue;
-    const I = xs.map((_, i) => i).filter((i) => i !== i0 && i !== i1);
+    const I = xs.map((_, i) => i).filter((i) => i !== i0);
     const sx = I.reduce((s, i) => s + xs[i], 0n), sr = I.reduce((s, i) => s + rs[i], 0n);
     const num = rs[i0] * sx - xs[i0] * sr;                        // mu = num / (2 x0)
     const mu = num >= 0n ? (num + xs[i0]) / (2n * xs[i0]) : -((-num + xs[i0]) / (2n * xs[i0]));
-    return { P, p, xs, rs, i0, i1, I, t, b: mod(q1, t), mu, attempts: attempt };
+    return { P, p, xs, rs, i0, I, t, A, mu, attempts: attempt };
   }
 }
 export function toyEncrypt(K, m) {
   const B = 1 << K.P.L, e = K.I.map(() => randInt(-B, B));
-  let S = BigInt(m) * (K.xs[K.i1] / K.t);
+  let S = BigInt(m) * K.A;
   K.I.forEach((i, j) => { S += BigInt(e[j]) * K.xs[i]; });
   return { e, c: mod(S, K.xs[K.i0]) };
 }
 export function toyDecrypt(K, c, p = K.p) {
   const v = mod(c - K.mu, p);
-  const w = mod(divRound(K.t * v, p), K.t);
-  return { v, w, m: Number(mod(w * invMod(K.b, K.t), K.t)) };
+  const w = (v + K.A / 2n) / K.A;
+  return { v, w, m: w < K.t ? Number(w) : 0 };
 }

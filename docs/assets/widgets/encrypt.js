@@ -19,19 +19,20 @@ export default function (el) {
   function render() {
     msgBtns.forEach((b, v) => b.classList.toggle("on", v === m));
     out.innerHTML = "";
-    html("p", {}, out, `Key: secret p of ${bitLength(K.p)} bits (${K.attempts} attempt${K.attempts > 1 ? "s" : ""} to meet the two key-generation conditions). `
-      + `Public key: ${K.xs.length} samples of about ${TOY.gamma} bits, modulus x₀ = sample ${K.i0 + 1}, message carrier x₁ = sample ${K.i1 + 1}.`);
+    html("p", {}, out, `Key: secret p of ${bitLength(K.p)} bits (${K.attempts} attempt${K.attempts > 1 ? "s" : ""} until x₀ had no small prime factor). `
+      + `Public key: ${K.xs.length} samples of about ${TOY.gamma} bits; the largest, sample ${K.i0 + 1}, is the modulus x₀.`);
     if (!last) { html("p", { class: "muted" }, out, "Choose a message and press Encrypt."); return; }
     html("p", {}, out, `Random coefficients eᵢ ∈ [−${1 << TOY.L}, ${(1 << TOY.L) - 1}] for the ${last.e.length} knapsack samples: ${last.e.join(" ")}`);
-    html("p", {}, out, `Ciphertext c = (Σ eᵢxᵢ + m·⌊x₁/8⌋) mod x₀, ${bitLength(last.c)} bits: ${shortHex(last.c, 16)} (hex). It looks like a random number below x₀.`);
+    html("p", {}, out, `Ciphertext c = (Σ eᵢxᵢ + m·2^${TOY.eta - 1 - TOY.mu}) mod x₀, ${bitLength(last.c)} bits: ${shortHex(last.c, 16)} (hex). It looks like a random number below x₀.`);
     const d = toyDecrypt(K, last.c);
     const vb = bits(d.v, TOY.eta);
     const row = html("p", { class: "mono" }, out);
     html("span", {}, row, "(c − μ) mod p = ");
-    html("span", { class: "msgbits" }, row, vb.slice(0, TOY.mu));
-    html("span", { class: "noisebits" }, row, vb.slice(TOY.mu));
-    html("p", {}, out, `The top ${TOY.mu} bits (highlighted) read w = ${d.w} after rounding; w = m·b mod 8 with b = ${K.b} = ⌊x₁/p⌉ mod 8, so m = ${d.m}. `
-      + `The other ${TOY.eta - TOY.mu} bits are accumulated noise.`);
+    html("span", { class: "noisebits" }, row, vb.slice(0, 1));
+    html("span", { class: "msgbits" }, row, vb.slice(1, 1 + TOY.mu));
+    html("span", { class: "noisebits" }, row, vb.slice(1 + TOY.mu));
+    html("p", {}, out, `Rounding at bit ${TOY.eta - 1 - TOY.mu} reads the highlighted bits as m = ${d.m}. `
+      + `The lower bits are accumulated noise, well below half a step of 2^${TOY.eta - 1 - TOY.mu}.`);
     if (last.wrong) {
       const q = randBits(TOY.eta) | (1n << BigInt(TOY.eta - 1)) | 1n, dw = toyDecrypt(K, last.c, q);
       html("p", {}, out, `With a random wrong p the same steps give m = ${dw.m}: a guess, right one time in eight.`);
