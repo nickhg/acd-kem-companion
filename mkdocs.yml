@@ -1,0 +1,79 @@
+site_name: A KEM from approximate GCD
+site_description: A picture-led companion to "Approximate GCD as a Post-Quantum KEM Assumption" (Howgrave-Graham, 2026)
+site_author: Nick Howgrave-Graham
+site_url: https://nickhg.github.io/acd-kem-companion/
+repo_url: https://github.com/nickhg/acd-kem-companion
+repo_name: nickhg/acd-kem-companion
+copyright: Text CC BY 4.0, code MIT. &middot; <a href="https://github.com/nickhg/acd-kem">Code, test vectors and challenges</a>
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.footer
+    - navigation.instant
+    - navigation.top
+    - search.suggest
+    - content.footnote.tooltips
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+hooks:
+  - hooks/numbers.py
+
+markdown_extensions:
+  - abbr
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+
+extra_css:
+  - assets/vendor/katex/katex.min.css
+  - assets/site.css
+
+extra_javascript:
+  - assets/vendor/katex/katex.min.js
+  - assets/katex-init.js
+  - assets/external-links.js
+  - path: assets/widgets/loader.js
+    type: module
+
+nav:
+  - The idea: index.md
+  - How it works:
+      - Approximate common divisors: agcd.md
+      - Encrypting with a knapsack: encrypt.md
+      - Why decryption works: decrypt.md
+  - Why it should be hard:
+      - The attacks: attacks.md
+      - What is proved: proofs.md
+  - In practice:
+      - What it costs: costs.md
+      - Break it: challenges.md
+  - Reference:
+      - Glossary: glossary.md
+      - Map to the paper: paper-map.md

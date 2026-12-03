@@ -1,0 +1,159 @@
+/* Site styles: reading width, "In the paper" notes, and the widgets. */
+/* Declared on the element that carries the palette, not :root: a var() resolves where it is declared, so on :root
+   these took the light palette's values even in dark mode. */
+:root, [data-md-color-scheme] { --w-fg: var(--md-default-fg-color); --w-faint: var(--md-default-fg-color--light);
+  --w-line: var(--md-default-fg-color--lighter); --w-bg: var(--md-code-bg-color);
+  --leaf-D: #9e9e9e; --leaf-A: #4daf4a; --leaf-B: #377eb8; --leaf-C: #ff7f00; }
+
+.md-typeset { font-size: 0.86rem; line-height: 1.65; }
+.md-typeset p { max-width: 40em; }
+
+/* "In the paper" notes: quiet, floated into the margin on wide screens */
+.paper-ref { font-size: 0.72rem; color: var(--w-faint); border-left: 2px solid var(--w-line);
+  padding-left: 0.6em; margin: 0.4em 0 0.8em; max-width: 40em; }
+@media (min-width: 1400px) {
+  .md-typeset .paper-ref { float: right; clear: right; width: 13em; margin: 0 -15em 0.6em 1em; }
+}
+
+/* widget frame */
+.widget { margin: 1.4em 0; padding: 0.8em; border: 1px solid var(--w-line); border-radius: 6px; background: var(--w-bg);
+  color: var(--w-fg); color-scheme: light; }
+[data-md-color-scheme="slate"] .widget { color-scheme: dark; }
+.widget input[type=range] { accent-color: var(--md-accent-fg-color); }
+.wbar select:focus-visible, .wbtn:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
+.widget-error, .widget-fallback figcaption { font-size: 0.75rem; color: var(--w-faint); }
+.widget-fallback img { max-width: 100%; }
+.wbar { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; margin-bottom: 0.5em; font-size: 0.75rem; }
+.wbar select, .wbtn { font: inherit; padding: 0.25em 0.6em; border-radius: 4px; border: 1px solid var(--w-line);
+  background: var(--md-default-bg-color); color: var(--w-fg); cursor: pointer; }
+.wbtn:hover { border-color: var(--md-accent-fg-color); }
+.wcheck { display: inline-flex; align-items: center; gap: 0.3em; }
+.md-typeset .wsvg, .wsvg { width: 100%; max-width: 460px; display: block; margin: 0 auto; touch-action: none; user-select: none; }
+.md-typeset .wsvg.wide { max-width: 680px; }
+.md-typeset .wsvg.small { max-width: 260px; }
+.wreadout { font-size: 0.75rem; margin-top: 0.5em; }
+.wreadout table { font-size: 0.75rem; margin: 0.3em 0; }
+.md-typeset .wreadout table:not([class]) td { padding: 0.2em 0.8em; }
+.wreadout .ok, .md-typeset .wreadout p.ok { color: var(--leaf-A); font-weight: 600; }
+.note { font-size: 0.72rem; color: var(--w-faint); }
+
+/* lattice2d */
+.wsvg .pt { fill: var(--w-fg); opacity: 0.75; }
+.wsvg .dpt { fill: none; stroke: #e08214; stroke-width: 0.025; }
+.wsvg .cell { fill: var(--md-accent-fg-color); opacity: 0.12; }
+.wsvg .handle { cursor: grab; }
+.wsvg .lbl { font-size: 0.28px; font-weight: 600; }
+
+/* three.js widgets */
+.w3wrap { display: flex; gap: 0.8em; flex-wrap: wrap; }
+.w3canvas { flex: 3 1 300px; min-width: 0; touch-action: none; }
+.w3canvas canvas { display: block; width: 100%; border-radius: 4px; }
+.w3side { flex: 1 1 180px; font-size: 0.75rem; }
+.w3side table { font-size: 0.75rem; }
+.stair { display: flex; align-items: flex-end; gap: 6px; height: 110px; margin-bottom: 0.5em; }
+.sbar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+.sfill { border-radius: 2px 2px 0 0; min-height: 2px; }
+.sbar span { font-size: 0.65rem; }
+.wsliders { display: grid; gap: 0.3em; font-size: 0.75rem; margin-top: 0.5em; }
+.wsliders label { display: flex; align-items: center; gap: 0.5em; }
+.wsliders input { flex: 1; }
+
+/* plots */
+.wsvg .axis { stroke: var(--w-faint); stroke-width: 1; }
+.wsvg .tick { font-size: 11px; fill: var(--w-faint); }
+.wsvg .tick.inv { fill: #fff; }
+.wsvg .tick.faint { opacity: 0.8; }
+.wsvg .dash { stroke: var(--w-faint); stroke-dasharray: 5 4; stroke-width: 1; }
+.wsvg .curve { fill: none; stroke: #2166ac; stroke-width: 2.2; }
+.wsvg .curve.thin { stroke-width: 1.4; }
+.wsvg .mark { fill: #b2182b; }
+.wsvg .steplbl { font-size: 14px; fill: var(--w-fg); }
+.wsvg .mlbl { font-size: 13px; fill: var(--w-fg); font-weight: 600; }
+.wsvg .cursor { stroke: var(--w-faint); stroke-width: 0.7; }
+.wsvg .hdot { fill: none; stroke: #b2182b; stroke-width: 2; }
+
+/* staircase */
+.stairgrid { display: flex; flex-wrap: wrap; gap: 0.6em 1.4em; justify-content: center; }
+.stairfig { margin: 0; text-align: center; }
+.md-typeset .wstair { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.wstair .tick { font-size: 11px; fill: var(--w-faint); }
+.wstair .axis { stroke: var(--w-faint); }
+.wstair .sbarrect { fill: #4d7cb8; }
+.stairfig figcaption { font-size: 0.75rem; }
+.wsvg .sbarrect { fill: #4d7cb8; }
+
+/* branch and bound and leaf counts */
+.wsvg .rootbox { fill: none; stroke: var(--w-fg); stroke-width: 1.2; }
+.wsvg .open { fill: none; stroke: var(--w-fg); stroke-width: 0.8; opacity: 0.7; }
+.wsvg .leaf { stroke: var(--md-default-bg-color); stroke-width: 0.6; }
+.wsvg .leaf-D { fill: var(--leaf-D); } .wsvg .leaf-A { fill: var(--leaf-A); }
+.wsvg .leaf-B { fill: var(--leaf-B); } .wsvg .leaf-C { fill: var(--leaf-C); }
+.wsvg .curves .curve, .wsvg .curves .dash { stroke: #b2182b; }
+.chip { display: inline-block; padding: 0.05em 0.5em; border-radius: 3px; color: #fff; font-weight: 600; }
+.chip.leaf-D { background: var(--leaf-D); } .chip.leaf-A { background: var(--leaf-A); }
+.chip.leaf-B { background: var(--leaf-B); } .chip.leaf-C { background: var(--leaf-C); }
+.chip.open { background: none; color: var(--w-fg); border: 1px solid var(--w-fg); }
+.wsvg .lbar-N { fill: #984ea3; } .wsvg .lbar-F { fill: #ff7f00; }
+.wsvg .lbar-P { fill: #4daf4a; } .wsvg .lbar-B { fill: #377eb8; }
+
+/* the values table on the home page */
+.md-typeset table.values td, .md-typeset table.values th { padding: 0.3em 1em; }
+
+/* landscape3d labels */
+.w3rel { position: relative; }
+.w3label { position: absolute; transform: translate(10px, -50%); font-size: 0.68rem; white-space: nowrap; pointer-events: none;
+  background: var(--md-default-bg-color); color: var(--w-fg); padding: 0 0.35em; border-radius: 3px; opacity: 0.9; }
+.md-typeset figure.contour img { max-width: 560px; width: 100%; background: #fff; border-radius: 4px; padding: 6px;
+  box-sizing: border-box; border: 1px solid var(--w-line); }
+.w3label.left { transform: translate(calc(-100% - 10px), -110%); }
+
+/* psikz widget and small matrices in readouts */
+.psikz-wrap { display: flex; flex-wrap: wrap; gap: 1em; align-items: flex-start; }
+.psikz-wrap > svg { flex: 0 0 260px; }
+.psikz-wrap > .wreadout { flex: 1 1 260px; }
+.md-typeset .wreadout table.wmatrix { border-left: 2px solid var(--w-fg); border-right: 2px solid var(--w-fg); border-radius: 4px; }
+.md-typeset .wreadout table.wmatrix td { text-align: right; padding: 0.1em 0.6em; border: none; }
+.md-typeset .wreadout tr.ok td { color: var(--leaf-A); font-weight: 600; }
+
+/* Dark palette: lighten the drawing colours that are too dark on a dark panel. The widgets set them as SVG
+   presentation attributes or inline styles, which these rules override. */
+[data-md-color-scheme="slate"] .wsvg [stroke="#2166ac"] { stroke: #74add1; }
+[data-md-color-scheme="slate"] .wsvg [fill="#2166ac"] { fill: #74add1; }
+[data-md-color-scheme="slate"] .wsvg [stroke="#d6604d"] { stroke: #f08a76; }
+[data-md-color-scheme="slate"] .wsvg [fill="#d6604d"] { fill: #f08a76; }
+[data-md-color-scheme="slate"] .wsvg [stroke="#1b9e77"] { stroke: #4fd1a5; }
+[data-md-color-scheme="slate"] .wsvg [fill="#1b9e77"] { fill: #4fd1a5; }
+[data-md-color-scheme="slate"] .wsvg .curve { stroke: #74add1; }
+[data-md-color-scheme="slate"] .wsvg .mark { fill: #f07b78; }
+[data-md-color-scheme="slate"] .wsvg .hdot, [data-md-color-scheme="slate"] .wsvg .curves .curve,
+[data-md-color-scheme="slate"] .wsvg .curves .dash { stroke: #f07b78; }
+[data-md-color-scheme="slate"] .wsvg .sbarrect, [data-md-color-scheme="slate"] .wstair .sbarrect { fill: #6f9fdc; }
+[data-md-color-scheme="slate"] .sfill[style*="#2166ac"] { background: #74add1 !important; }
+[data-md-color-scheme="slate"] .sfill[style*="#d6604d"] { background: #f08a76 !important; }
+[data-md-color-scheme="slate"] .sfill[style*="#1b9e77"] { background: #4fd1a5 !important; }
+[data-md-color-scheme="slate"] .wsvg .lbl[fill="#2166ac"] { fill: #74add1; }
+
+/* glossary bases: wide matrices (E7, E8) scroll sideways instead of breaking the phone layout */
+.md-typeset details .arithmatex { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+/* ---- acd-kem companion widgets ---- */
+.wctl { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; margin: .4rem 0; }
+.wslider { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; }
+.wslider input { width: 8rem; }
+.wbtn.on { background: var(--md-accent-fg-color); color: var(--md-accent-bg-color); }
+.wfig { width: 100%; height: auto; display: block; margin: .3rem 0; }
+.wrow { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wfig.half { flex: 1 1 320px; width: auto; }
+.wout { font-size: .75rem; }
+.wout .muted, .muted { opacity: .7; }
+.wfig .axis, .wfig .grid { stroke: var(--md-default-fg-color--lighter); stroke-width: 1; }
+.wfig .grid { stroke-dasharray: 2 3; }
+.wfig .tick { stroke: var(--md-default-fg-color--light); stroke-width: 1.5; }
+.wfig .tlabel { font-size: 11px; fill: var(--md-default-fg-color--light); text-anchor: middle; }
+.wfig .tlabel.start { text-anchor: start; } .wfig .tlabel.end { text-anchor: end; } .wfig .tlabel.small { font-size: 10px; }
+.wfig .pt { fill: var(--md-primary-fg-color); } .wfig .pt2 { fill: #00695c; } .wfig .pt3 { fill: #9e9e9e; }
+.wfig .bar { fill: var(--md-primary-fg-color); }
+.wfig .seg-noise { fill: #b0bec5; } .wfig .seg-growth { fill: #ffcc80; } .wfig .seg-msg { fill: var(--md-accent-fg-color); } .wfig .seg-margin { fill: #a5d6a7; }
+.mono { font-family: var(--md-code-font-family); font-size: .7rem; word-break: break-all; }
+.msgbits { background: var(--md-accent-fg-color); color: #fff; padding: 0 .1rem; border-radius: 2px; }
+.noisebits { opacity: .6; }
