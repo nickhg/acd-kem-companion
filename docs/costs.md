@@ -30,6 +30,9 @@ evidence of leaks, which is evidence rather than proof.
 
 ## A cheaper hedge against one attack
 
-Against the 2026 subexponential LWE algorithms alone, LWE with larger noise (width about $\sqrt n$) is already out of reach and costs only
-{{lhXOne}}–{{lhXFive}} times FrodoKEM. This scheme's case is different: it is **not LWE at all**, so it is meant to survive attacks on LWE's
-structure that would hit every LWE parameterisation.
+Against the 2026 subexponential LWE algorithms of Gao, Han and Hu alone, the cheaper response is **LWE with larger noise**: width about
+$\sqrt n$ lies *outside their demonstrated subexponential regime* (that regime needs polylogarithmic coefficient scales, which $\sqrt n$
+noise exceeds), and such a scheme costs only {{lhXOne}}–{{lhXFive}} times FrodoKEM. That is a statement about which theorem applies, not a
+concrete break at any deployed size. This scheme's case is different in kind: it is **not LWE at all**, so it is meant to survive a
+structural attack on LWE that would hit every LWE parameterisation. What that buys and what it costs — including why the published
+subexponential guarantees do not extend to ACD — is set out on [the cost and benefit of integrality](integrality.md).

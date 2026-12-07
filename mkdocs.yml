@@ -1,5 +1,5 @@
 site_name: A KEM from approximate GCD
-site_description: A picture-led companion to "Approximate Common Divisors and Learning with Errors" (Howgrave-Graham, 2026)
+site_description: A picture-led companion to 'Approximate Common Divisors and Learning with Errors' (Howgrave-Graham, 2026)
 site_author: Nick Howgrave-Graham
 site_url: https://nickhg.github.io/acd-kem-companion/
 repo_url: https://github.com/nickhg/acd-kem-companion
@@ -69,6 +69,7 @@ nav:
       - Encrypting with a knapsack: encrypt.md
       - Why decryption works: decrypt.md
   - Why it should be hard:
+      - The cost and benefit of integrality: integrality.md
       - The attacks: attacks.md
       - What is proved: proofs.md
   - In practice:

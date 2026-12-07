@@ -12,6 +12,11 @@ The steps:
 3. Then the knapsack $\sum e_i x_i \bmod x_0$ is statistically uniform by the **leftover hash lemma**, because the coefficients carry more
    entropy than $x_0$ has bits. Each ciphertext integer hides its message completely.
 
+The one random oracle in this proof is the public-key compression itself: a short seed is expanded by an XOF (SHAKE, or AES in the AES
+option) into the top bits of every sample, and the reduction simulates that expansion. It is public randomness, not a secret-dependent
+oracle, which is why the step carries over to quantum adversaries — the IND-CCA proof below invokes exactly this, the quantum hardness of
+decisional AGCD with the public key simulated the same way.
+
 Key generation's only condition (no small prime factors in $x_0$) involves public numbers, so the reduction can apply it to whatever
 samples it is given. An earlier version encoded the message with a sample and needed that sample's quotient to be odd, a condition on the
 secret that a reduction cannot check; Cheon and Stehlé's 2015 proof has the same step. Encoding with a public constant, an observation from

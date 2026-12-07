@@ -3,7 +3,7 @@ so the site's prose ({{name}} placeholders, hooks/numbers.py) and widgets use ex
 usage: python3 scripts/export_numbers.py PATH/TO/acd-kem"""
 import json, re, sys, pathlib
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "../acd-kem")
-tex = (root / "paper/numbers.tex").read_text()
+tex = (root / "paper/numbers.tex").read_text() + "\n" + (root / "paper/rational_numbers.tex").read_text()
 num = {k: v.replace("{,}", ",") for k, v in re.findall(r"\\newcommand\{\\(\w+)\}\{((?:[^{}]|\{,\})*)\}", tex)}
 def table(name):
     rows = []

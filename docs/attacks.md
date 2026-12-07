@@ -28,10 +28,12 @@ or sieving would hit FrodoKEM and this scheme together.
 
 Recent breaks of post-quantum schemes exploited structure, so the paper tries hard to attack its own regime. In three groups:
 
-1. **Excluded by the theorems' own hypotheses.** The 2026 quasi-polynomial quantum algorithms for module lattices need module structure
-   over power-of-two cyclotomic rings, or specific integral-lattice tasks; GACD's lattices have neither. The 2026 subexponential
-   algorithms of Gao, Han and Hu need small coefficients relative to a polynomial modulus; for GACD their key quantity $D$ tends to 0, not
-   infinity. Chen–Liu–Zhandry filtering needs LWE-like quantum states.
+1. **Outside the published attack theorems' regimes.** The 2026 quasi-polynomial quantum algorithms for module lattices need module
+   structure over power-of-two cyclotomic rings, or specific integral-lattice tasks; GACD's lattices have neither. The 2026 subexponential
+   algorithms of Gao, Han and Hu [GHH26] need small coefficients relative to a polynomial modulus; GACD is the opposite regime — their key
+   quantity $D$ tends to 0, not infinity — so the published subexponential guarantees do not extend to it. Chen–Liu–Zhandry filtering needs
+   LWE-like quantum states. Being outside a theorem's hypotheses is not a proof that its algorithm cannot be adapted; it means only that
+   nothing published reaches these parameters.
 2. **Examined and found unpromising.** Quantum period finding (the samples are far too sparse), the dihedral coset problem (even at
    Kuperberg-type cost, about $2^{ {{kupExpOne}} }$ at level 1), Eldar–Hallgren's algorithm for $q$-periodic lattices, BKW-style
    combinatorics (noise growth limits it to at least $2^{ {{bkwNoiseOne}} }$), and subset-sum algorithms (viewing recovery as a planted
@@ -49,3 +51,15 @@ problem. For LWE the best distinguisher is a few blocks cheaper than search. Her
 the samples satisfy $q_0 x_i \equiv e_i$ with no extra term to test, and a short combination $\sum u_i x_i$ carries a bias only if it lies
 in a hidden sublattice of index $q_0$, which a random short vector hits with probability about $2^{-(\gamma-\eta)}$. No dedicated analysis
 of distinguishers exists yet; the parameters are sized against search.
+
+## References for the 2026 results
+
+So readers can check the hypotheses themselves:
+
+- **Subexponential algorithms for the lattice families** (ML-KEM, FrodoKEM, Dilithium, SABER, NTRU): Gao, Han and Hu, *Provable
+  Subexponential Algorithms for NIST Third-Round Lattice Families*, ePrint 2026/2386 (arXiv 2610.11254). Asymptotic; the authors state it
+  does not reduce the concrete security of the specified parameter sets.
+- **Classic McEliece — quasi-polynomial distinguisher:** Ghoshal, Ishai, Jain and Sun, ePrint 2026/1630. Its reach into *deployed*
+  parameters is contested — the German BSI reads it as not applying to Classic McEliece's own parameter sets — so the statement here is
+  kept asymptotic.
+- **HAWK — key recovery:** Straznickas and Weis; HAWK was withdrawn from NIST's additional-signatures process on 29 July 2026.
