@@ -13,15 +13,16 @@ $\log_2(q/\sigma) = g$ have **the same closed form**, with $\gamma - \rho$ in pl
 noise convention, GACD needs only {{acdExcessFive}}–{{acdExcessOne}}% more bits than LWE at FrodoKEM's own block sizes
 $\beta^* = {{betaStarOne}}/{{betaStarThree}}/{{betaStarFive}}$. **The best known attacks cost the same per unit of lattice volume.**
 
-So why is the scheme ten to twenty times larger than FrodoKEM? Because of how the two pack that volume:
+So why is the scheme ten to twenty times larger than FrodoKEM (in public key plus ciphertext)? Because of how the two pack that volume:
 
 - FrodoKEM's secret is a whole vector, so its noise can be tiny (a few bits) and half of the attacker's lattice comes from the secret,
   which is never sent.
 - Here the secret is a single integer. A gcd-based noise search forces $\lambda$ bits of noise into every sample, and every lattice
   dimension the attacker uses has to be a published sample.
 
-That also means the scheme is **independent of LWE, not of lattice reduction**: a general improvement in BKZ or sieving would hit
-FrodoKEM and this scheme together.
+That also means the scheme is **independent of LWE as an assumption — no reduction is known in either direction for these parameters
+(Cheon–Stehlé applies only in the half-length-noise regime) — but not of lattice reduction as a technique**: a general improvement in BKZ
+or sieving would hit FrodoKEM and this scheme together.
 
 ## What else was tried
 

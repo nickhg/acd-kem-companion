@@ -1,7 +1,8 @@
 # Glossary
 
-**Approximate common divisor (GACD).** Given many $x_i = p\,q_i + r_i$ with small $r_i$, find $p$. *Decisional AGCD*: tell such samples
-from uniform integers.
+**Approximate common divisor (ACD).** Given many $x_i = p\,q_i + r_i$ with small $r_i$, find $p$. Introduced in 2001. The paper writes
+**ACD** for the problem and **GACD** (general ACD) for the small-noise integer variant this scheme uses; *also called* AGCD or "approximate
+GCD". *Decisional ACD*: tell such samples from uniform integers.
 
 **Gap $g$.** $\eta - \rho$: how many bits the secret $p$ has beyond the noise. Small gaps make the scheme cheap and the attacks expensive.
 

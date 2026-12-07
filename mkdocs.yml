@@ -1,5 +1,5 @@
 site_name: A KEM from approximate GCD
-site_description: A picture-led companion to "Approximate GCD as a Post-Quantum KEM Assumption" (Howgrave-Graham, 2026)
+site_description: A picture-led companion to "Approximate Common Divisors and Learning with Errors" (Howgrave-Graham, 2026)
 site_author: Nick Howgrave-Graham
 site_url: https://nickhg.github.io/acd-kem-companion/
 repo_url: https://github.com/nickhg/acd-kem-companion
