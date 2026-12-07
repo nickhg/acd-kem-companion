@@ -39,6 +39,7 @@ The scheme is a variant of the public-key encryption of van Dijk, Gentry, Halevi
 KEM rather than a homomorphic scheme.
 
 !!! note "What this is"
-    A research proposal, not a standard. Its concrete security is a conjecture, not a theorem — as 2026 made plain even for lattice schemes
-    long thought settled. We would like the community to try to break it; surviving scrutiny builds confidence, never proof. The code is a
-    research prototype.
+    A research proposal, not a standard. Like any KEM, its security rests on hardness assumptions and proof models that can be accepted or
+    refuted but not proved, and our understanding of them can change over time — 2026 was a reminder that even cryptographic schemes long
+    thought secure can fall. We would like the community to try to break this one; that scrutiny is how the understanding advances. The code
+    is a research prototype.
