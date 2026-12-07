@@ -38,6 +38,6 @@ distinction between rational and integer divisors costs.
 The scheme is a variant of the public-key encryption of van Dijk, Gentry, Halevi and Vaikuntanathan (DGHV, 2010), tuned to be a compact
 KEM rather than a homomorphic scheme.
 
-!!! note "What this is not"
+!!! note "What this is"
     A research proposal, not a standard. Its concrete security is conjectural until people try to break it, and the code is a research
     prototype.
