@@ -157,3 +157,23 @@
 .mono { font-family: var(--md-code-font-family); font-size: .7rem; word-break: break-all; }
 .msgbits { background: var(--md-accent-fg-color); color: #fff; padding: 0 .1rem; border-radius: 2px; }
 .noisebits { opacity: .6; }
+
+/* Abbreviation tooltips: keep them in body prose, but stop them leaking into
+   headings, table cells, and the page chrome (nav/header/footer), where the
+   dotted underline and hover definition read as a rendering glitch rather than
+   help. pointer-events:none also suppresses the native title tooltip there. */
+.md-typeset h1 abbr,
+.md-typeset h2 abbr,
+.md-typeset h3 abbr,
+.md-typeset h4 abbr,
+.md-typeset h5 abbr,
+.md-typeset h6 abbr,
+.md-typeset table abbr,
+.md-header abbr,
+.md-nav abbr,
+.md-footer abbr {
+  text-decoration: none;
+  border-bottom: 0;
+  cursor: inherit;
+  pointer-events: none;
+}
