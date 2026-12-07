@@ -91,7 +91,8 @@ NIST Third-Round Lattice Families*; arXiv 2610.11254). Three things are true tog
 - **The hedge.** Integer ACD's parameters lie outside the regime these theorems cover — a super-polynomial modulus (the $\approx 30{,}000$-bit
   $x_0$) and large noise — so the published subexponential guarantees do not extend to it. The separation is asymptotic, and that is the
   whole claim: Frodo's family has a proven subexponential algorithm and integer ACD's does not. It is **not** a claim that Frodo is broken,
-  and being outside the hypotheses is not proof the approach cannot be adapted.
+  and being outside the hypotheses is not proof the approach cannot be adapted. The paper states the separation for the ACD family as it
+  grows with $\lambda$ — GHH's quantity $D\to0$ where their theorem needs $D\to\infty$ — in §5.1 (Scaling) and §5.4.
 
 !!! note "An open question (not a claim)"
     The two problems make an unusually clean comparison, and the interesting question is why their *older* lattice attacks behave so alike
