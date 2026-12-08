@@ -20,8 +20,9 @@ distinction between rational and integer divisors costs.
 
 <div class="grid cards" markdown>
 
-- **How it works.** [Approximate common divisors](agcd.md), then [encryption as a random knapsack](encrypt.md) and
-  [why decryption works](decrypt.md). Each page runs a toy version of the scheme in your browser.
+- **How it works.** Start with [one identity, two moduli](mechanism.md), the single identity the rest builds on; then
+  [approximate common divisors](agcd.md), [encryption as a random knapsack](encrypt.md) and [why decryption works](decrypt.md), each
+  running a toy version of the scheme in your browser.
 - **Why it should be hard.** [The attacks](attacks.md) are lattice reductions, the same ones that attack LWE, and cost the same per unit
   of lattice volume (to within about 4% in bits). [What is proved](proofs.md) and what is only conjectured.
 - **What it costs.** About {{xHeurOne}}–{{xHeurFive}}× FrodoKEM's public key plus ciphertext with the heuristic key compression

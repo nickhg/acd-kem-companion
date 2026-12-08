@@ -6,20 +6,20 @@ is the bookkeeping that keeps that quantity in range. Meet it first, and the lat
 ## The one identity
 
 Key generation chooses a secret odd integer $p$ and secret noises $r_i$, and publishes samples $x_i = p\,q_i + r_i$. To encrypt a message
-$m$, the sender independently chooses small coefficients $e_i$ and forms
+$m$, the sender independently chooses small coefficients $e_i$ and forms, with $A$ a fixed public constant,
 
-$$ c = \Big(\sum_i e_i x_i + m\,A\Big) \bmod x_0, \qquad A = 2^{\eta-1-\mu}. $$
+$$ c = \Big(\sum_i e_i x_i + m\,A\Big) \bmod x_0 $$
 
 Reduce modulo $p$ and every $p\,q_i$ disappears, leaving one hidden inner product beside the message:
 
 $$ c \equiv m\,A + \langle e, r\rangle \pmod p, \qquad \langle e, r\rangle = \sum_i e_i r_i $$
 
-(reducing modulo the *noisy* $x_0$ rather than an exact multiple adds one more small term, $-Q\,r_0$; it is part of the same noise and
-changes nothing here). Decryption works precisely when this hidden product stays below the decoding threshold $A/2$. Two parties who never
+(reducing modulo the *noisy* $x_0$ rather than an exact multiple adds one more small term, $-Q\,r_0$, with $Q$ the quotient of that
+reduction; it is part of the same noise and changes nothing here). Decryption works precisely when this hidden product stays below the decoding threshold $A/2$. Two parties who never
 share their private vectors — the generator's $r$, the sender's $e$ — meet only in that single bounded number. The generator fixes the size
 of $r$; the sender, without knowing a single $r_i$, still shapes the whole distribution of the error. Everything technical that follows —
-the gap $g = \eta - \rho$, the noise growth under the knapsack, that $-Q\,r_0$ term, the truncation — is just the accounting that keeps
-$\langle e, r\rangle$ under the threshold.
+the gap $g = \eta - \rho$ between the secret's bit-length and the noise's, the noise growth under the knapsack, that $-Q\,r_0$ term, the
+truncation — is just the accounting that keeps $\langle e, r\rangle$ under the threshold.
 
 ## Correctness and security live under two different moduli
 
@@ -27,10 +27,11 @@ Read the same ciphertext $c$ through two moduli and it tells two different stori
 
 - **Modulo $p$** it is $m\,A + \langle e, r\rangle$: the message, plus a small error. Decryption works when that error is **small** — and
   only the holder of $p$ ever sees this. That is **correctness**.
-- **Modulo $x_0$** it is **uniform**. Once the samples are indistinguishable from uniform integers (decisional approximate GCD), the
-  knapsack $\sum_i e_i x_i$ is statistically uniform on $\mathbb{Z}_{x_0}$ by the leftover hash lemma. The message is added *modulo $x_0$*,
-  so however large $m\,A$ is, it only **translates** a uniform distribution — which stays uniform for every $m$. The ciphertext therefore
-  has the same distribution whatever the message. That is **security** (IND-CPA), and it is all anyone without $p$ can see.
+- **Modulo $x_0$** it is **uniform**. Replace the samples by uniform integers — a swap no efficient attacker can detect, under decisional
+  approximate GCD — and the leftover hash lemma makes the knapsack $\sum_i e_i x_i$ *statistically* uniform on $\mathbb{Z}_{x_0}$; so the
+  real ciphertext is *computationally* indistinguishable from uniform. The message is added *modulo $x_0$*, so however large $m\,A$ is, it
+  only **translates** a uniform distribution — which stays uniform for every $m$. The ciphertext therefore looks the same whatever the
+  message. That is **security** (IND-CPA), and it is all anyone without $p$ can see.
 
 Keep the two as a named pair: **small error modulo $p$** (correctness) and **uniform modulo $x_0$** (security); the parameters are where
 those two demands meet. The hiding is *modular*, not a matter of noise outweighing the message — which is why the size of the $m\,A$ term
