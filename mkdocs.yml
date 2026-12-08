@@ -65,6 +65,7 @@ extra_javascript:
 nav:
   - The idea: index.md
   - How it works:
+      - One identity, two moduli: mechanism.md
       - Approximate common divisors: agcd.md
       - Encrypting with a knapsack: encrypt.md
       - Why decryption works: decrypt.md
